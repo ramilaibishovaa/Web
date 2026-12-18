@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapşırıq 11</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+.card { width: 100%; max-width: 420px; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.25); box-sizing: border-box; }
+.card h2 { margin-top: 0; color: #4c3a9e; }
+.product-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.product-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 12px; background: #f3f0ff; border-left: 6px solid #7c5cff; }
+.product-item:nth-child(2) { background: #e6f7f1; border-left-color: #1fb888; }
+.product-item:nth-child(3) { background: #fff4e5; border-left-color: #ff9f1c; }
+.product-name { font-weight: 600; color: #2d2d2d; }
+.product-price { color: #666; font-size: 14px; }
+.delete-btn { background: #ff4d6d; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: transform .15s, background .15s; }
+.delete-btn:hover { background: #e0334f; transform: scale(1.05); }
+.empty { text-align: center; color: #999; font-style: italic; padding: 16px 0; }
+.welcome { color: #1fb888; }
+.login-msg { color: #ff4d6d; }
+.admin-btn { background: #ff9f1c; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.notification { display: inline-block; margin-top: 12px; background: #7c5cff; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const initialProducts = [
+  { id: 1, name: "Laptop", price: 1500 },
+  { id: 2, name: "Phone", price: 900 },
+  { id: 3, name: "Tablet", price: 600 },
+];
+
+function ProductList() {
+  const [products, setProducts] = useState(initialProducts);
+
+  const handleDelete = (id) => {
+    setProducts(products.filter((product) => product.id !== id));
+  };
+
+  return (
+    <div className="card">
+      <h2>Məhsul siyahısı</h2>
+      {products.length === 0 ? (
+        <p className="empty">Məhsul yoxdur</p>
+      ) : (
+        <ul className="product-list">
+          {products.map((product) => (
+            <li key={product.id} className="product-item">
+              <div>
+                <div className="product-name">{product.name}</div>
+                <div className="product-price">${product.price}</div>
+              </div>
+              <button className="delete-btn" onClick={() => handleDelete(product.id)}>
+                Delete
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function UserProfile() {
+  const isLoggedIn = true;
+  const isAdmin = false;
+  const notificationCount = 3;
+
+  return (
+    <div className="card">
+      <h2 className={isLoggedIn ? "welcome" : "login-msg"}>
+        {isLoggedIn ? "Welcome back!" : "Please log in."}
+      </h2>
+      {isAdmin && <button className="admin-btn">Admin Panel</button>}
+      {notificationCount > 0 && (
+        <div className="notification">You have {notificationCount} notifications</div>
+      )}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <ProductList />
+      <UserProfile />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
